@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="マイカー家計簿" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAD7ElEQVR4nO3c0XUURxBA0cHHITgFnBiE5cicAuSAP+w5xhiJRVqY2lf3/oKW6e6nYjWw8+btuw+fDoj45eoLgHsSNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEn59eoLmObPP367+hJe7ff3H6++hMuY0KQI+jOF6XwcnXW8hKBJEfQ/alOttp5bCZoUQR/daVZd13PctvuGe9wC+1pY97y1tjHcp6yf0M/F8Cj3c5+7zm2xrw+altVBF6bzyZT+2+qg6VkbdGk6n0zpxUHTtDLo4nQ+bZ/SK4Oma13Q5el82jyl1wVN26qgN0zn09YpvSpo+tYEvWk6nzZO6TVBs8OKoDdO59O2Kb0iaPbIB715Op82Tel80OySDtp0/teWKZ0Omn2yQZvO/7dhSmeDZqdk0Kbz0+pTet1zOaYc2pTrqHnz9t2HT1dfxK1EcJ1H+ZvtIYIW8hzTwx4dtJDnmhr22B8KxTzb1PMZGfTUzeK/Jp7TuKAnbhJPm3Ze44KG1xgV9LTvdm4z6dxGBQ2vNSboSd/lfL8p5zcmaLgHQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KSseNFN/WtCXtq33c9mgb/2Y/ee/75EPe9t6n5J8y/HSZ0ZMfdbEt2xb73NSE/oeB3S+xiNMr23rvUVmQt972kyfXtvWe6vEhL7lML42gb71db+//zhycm1b7/cYE/SP2sznXvP8tcp0Oo7r1jtlD0c9rPElQT+1kVe/1o8ydb1Tgh71Hvp7N+XeAT71dVMOa+p6p+zPcQwLGl5rXNCv/W5/7duDSW8vbnH1eidN5+MYGPRx3LZJP3sjrz64ieu9ek++ZmTQx/GyzbrXdH2UKX3leifGfByDbtt9Te1fsQqmhnwaHfRJ2NebHvLpIYI+Xb2pV//5P9sjrnfse2h4iVTQ95oojzKZtq33FqmgIRf0a6fNo02rbev9llzQ7JYMettHkrat9zmj/vvoj3DLvevSwW5b75fyQZ9e8gmOR7Ztvac1QbND8j00ewmaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpPwFgF8udiUrG0EAAAAASUVORK5CYII=" />
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAD7ElEQVR4nO3c0XUURxBA0cHHITgFnBiE5cicAuSAP+w5xhiJRVqY2lf3/oKW6e6nYjWw8+btuw+fDoj45eoLgHsSNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEn59eoLmObPP367+hJe7ff3H6++hMuY0KQI+jOF6XwcnXW8hKBJEfQ/alOttp5bCZoUQR/daVZd13PctvuGe9wC+1pY97y1tjHcp6yf0M/F8Cj3c5+7zm2xrw+altVBF6bzyZT+2+qg6VkbdGk6n0zpxUHTtDLo4nQ+bZ/SK4Oma13Q5el82jyl1wVN26qgN0zn09YpvSpo+tYEvWk6nzZO6TVBs8OKoDdO59O2Kb0iaPbIB715Op82Tel80OySDtp0/teWKZ0Omn2yQZvO/7dhSmeDZqdk0Kbz0+pTet1zOaYc2pTrqHnz9t2HT1dfxK1EcJ1H+ZvtIYIW8hzTwx4dtJDnmhr22B8KxTzb1PMZGfTUzeK/Jp7TuKAnbhJPm3Ze44KG1xgV9LTvdm4z6dxGBQ2vNSboSd/lfL8p5zcmaLgHQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KSseNFN/WtCXtq33c9mgb/2Y/ee/75EPe9t6n5J8y/HSZ0ZMfdbEt2xb73NSE/oeB3S+xiNMr23rvUVmQt972kyfXtvWe6vEhL7lML42gb71db+//zhycm1b7/cYE/SP2sznXvP8tcp0Oo7r1jtlD0c9rPElQT+1kVe/1o8ydb1Tgh71Hvp7N+XeAT71dVMOa+p6p+zPcQwLGl5rXNCv/W5/7duDSW8vbnH1eidN5+MYGPRx3LZJP3sjrz64ieu9ek++ZmTQx/GyzbrXdH2UKX3leifGfByDbtt9Te1fsQqmhnwaHfRJ2NebHvLpIYI+Xb2pV//5P9sjrnfse2h4iVTQ95oojzKZtq33FqmgIRf0a6fNo02rbev9llzQ7JYMettHkrat9zmj/vvoj3DLvevSwW5b75fyQZ9e8gmOR7Ztvac1QbND8j00ewmaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpPwFgF8udiUrG0EAAAAASUVORK5CYII=" />
+  <link rel="manifest" id="pwaManifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22%E3%83%9E%E3%82%A4%E3%82%AB%E3%83%BC%E5%AE%B6%E8%A8%88%E7%B0%BF%22%2C%22short_name%22%3A%22%E3%83%9E%E3%82%A4%E3%82%AB%E3%83%BC%E5%AE%B6%E8%A8%88%E7%B0%BF%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f8fafc%22%2C%22theme_color%22%3A%22%232563eb%22%7D" />
+  <title>マイカー家計簿 - 車の維持費・燃費管理アプリ</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tab-active {
+      background-color: #0f172a;
+      color: #ffffff;
+    }
+    .tab-inactive {
+      color: #475569;
+    }
+    .tab-inactive:hover {
+      background-color: #e2e8f0;
+      color: #0f172a;
+    }
+    /* Custom scrollbar for clean tables */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm">
+          <i data-lucide="car" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-tight">マイカー家計簿</h1>
+          <p class="text-xs text-slate-500 hidden sm:block">維持費・給油・燃費をスマートに管理</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <select id="globalVehicleSelect" aria-label="表示する車両" class="text-sm bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-2 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option value="all">すべての車両</option>
+        </select>
+
+        <button id="btnOpenAddModal" type="button" class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-3.5 py-2 rounded-lg shadow-sm transition-colors">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>記録を追加</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pb-2.5 flex items-center justify-between gap-2 flex-wrap">
+      <nav class="flex items-center gap-1.5 overflow-x-auto py-0.5" aria-label="メインナビゲーション">
+        <button type="button" data-tab="dashboard" class="nav-tab tab-active inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span>ダッシュボード</span>
+        </button>
+        <button type="button" data-tab="history" class="nav-tab tab-inactive inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap">
+          <i data-lucide="list" class="w-4 h-4"></i>
+          <span>支出・給油履歴</span>
+        </button>
+        <button type="button" data-tab="vehicles" class="nav-tab tab-inactive inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap">
+          <i data-lucide="wrench" class="w-4 h-4"></i>
+          <span>車両・車検管理</span>
+        </button>
+        <button type="button" data-tab="settings" class="nav-tab tab-inactive inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+          <span>予算・データ</span>
+        </button>
+      </nav>
+
+      <!-- Period Selector (visible on dashboard & history) -->
+      <div id="periodFilterWrap" class="flex items-center gap-1.5">
+        <select id="periodSelect" aria-label="集計期間" class="text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option value="thisMonth">今月 (2026年12月)</option>
+          <option value="lastMonth">先月 (2026年11月)</option>
+          <option value="thisYear">今年 (2026年)</option>
+          <option value="all">全期間</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- TAB 1: DASHBOARD -->
+    <section id="tab-dashboard" class="tab-panel space-y-6">
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Total Expense -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">期間合計支出</span>
+            <span class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+              <i data-lucide="wallet" class="w-4 h-4"></i>
+            </span>
+          </div>
+          <div class="mt-3">
+            <div id="kpiTotalSpend" class="text-2xl font-bold text-slate-900">¥0</div>
+            <div id="kpiBudgetInfo" class="mt-2">
+              <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
+                <span>月間予算進捗</span>
+                <span id="kpiBudgetPercent">0%</span>
+              </div>
+              <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+                <div id="kpiBudgetBar" class="bg-blue-600 h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fuel Economy -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">平均燃費</span>
+            <span class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <i data-lucide="fuel" class="w-4 h-4"></i>
+            </span>
+          </div>
+          <div class="mt-3">
+            <div id="kpiAvgFuel" class="text-2xl font-bold text-slate-900">-- km/L</div>
+            <p id="kpiFuelSub" class="text-xs text-slate-500 mt-1.5">給油費: ¥0 / 0.0 L</p>
+          </div>
+        </div>
+
+        <!-- Cost per km -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">1kmあたり維持費</span>
+            <span class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+              <i data-lucide="gauge" class="w-4 h-4"></i>
+            </span>
+          </div>
+          <div class="mt-3">
+            <div id="kpiCostPerKm" class="text-2xl font-bold text-slate-900">-- 円/km</div>
+            <p id="kpiDistanceSub" class="text-xs text-slate-500 mt-1.5">期間走行距離: -- km</p>
+          </div>
+        </div>
+
+        <!-- Next Inspection -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">次回車検・記録数</span>
+            <span class="w-8 h-8 rounded-lg bg-violet-50 text-violet-600 flex items-center justify-center">
+              <i data-lucide="calendar-check" class="w-4 h-4"></i>
+            </span>
+          </div>
+          <div class="mt-3">
+            <div id="kpiInspectionDays" class="text-2xl font-bold text-slate-900">--</div>
+            <p id="kpiRecordCount" class="text-xs text-slate-500 mt-1.5">対象レコード: 0件</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row 1 -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Monthly Trend Chart -->
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">月別支出推移（2026年）</h2>
+              <p class="text-xs text-slate-500">給油費とその他維持費の内訳</p>
+            </div>
+          </div>
+          <div class="relative h-72">
+            <canvas id="monthlyTrendChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Category Breakdown Doughnut -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="mb-4">
+            <h2 class="text-base font-bold text-slate-900">カテゴリ別内訳</h2>
+            <p class="text-xs text-slate-500">選択期間の支出割合</p>
+          </div>
+          <div class="relative h-56">
+            <canvas id="categoryDoughnutChart"></canvas>
+          </div>
+          <div id="categoryLegend" class="mt-3 space-y-1.5 max-h-28 overflow-y-auto text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Charts Row 2 & Recent Records -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Fuel Efficiency Chart -->
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">燃費推移 (km/L)</h2>
+              <p class="text-xs text-slate-500">満タン給油ごとの実燃費トレンド</p>
+            </div>
+          </div>
+          <div class="relative h-64">
+            <canvas id="fuelEfficiencyChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Recent 5 Records -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-base font-bold text-slate-900">最近の記録</h2>
+            <button type="button" id="btnGoToHistory" class="text-xs font-semibold text-blue-600 hover:text-blue-700">すべて見る →</button>
+          </div>
+          <div id="recentRecordsList" class="flex-1 space-y-2.5 overflow-y-auto"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: HISTORY -->
+    <section id="tab-history" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5 flex-1">
+          <div class="relative flex-1 min-w-[200px] max-w-xs">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="searchInput" type="text" placeholder="メモ・店舗名で検索..." class="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <select id="categoryFilterSelect" aria-label="カテゴリで絞り込み" class="text-sm border border-slate-300 rounded-lg px-3 py-2 bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="all">すべてのカテゴリ</option>
+          </select>
+          <select id="sortSelect" aria-label="並び替え" class="text-sm border border-slate-300 rounded-lg px-3 py-2 bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="dateDesc">日付が新しい順</option>
+            <option value="dateAsc">日付が古い順</option>
+            <option value="amountDesc">金額が高い順</option>
+            <option value="amountAsc">金額が低い順</option>
+          </select>
+        </div>
+        <div class="text-sm font-semibold text-slate-700">
+          表示合計: <span id="historyFilteredTotal" class="text-blue-600">¥0</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                <th class="py-3 px-4">日付</th>
+                <th class="py-3 px-4">車両</th>
+                <th class="py-3 px-4">カテゴリ</th>
+                <th class="py-3 px-4">詳細・メモ</th>
+                <th class="py-3 px-4 text-right">金額</th>
+                <th class="py-3 px-4 text-right">操作</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+        <div id="historyEmptyState" class="hidden py-12 text-center text-slate-500">
+          <i data-lucide="inbox" class="w-10 h-10 mx-auto text-slate-300 mb-2"></i>
+          <p class="text-sm font-medium">該当する記録がありません</p>
+          <p class="text-xs mt-1">右上の「記録を追加」ボタンから支出や給油を登録できます。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: VEHICLES -->
+    <section id="tab-vehicles" class="tab-panel hidden space-y-5">
+      <div class="flex items-center justify-between flex-wrap gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">登録車両と車検・メンテナンス</h2>
+          <p class="text-xs text-slate-500">複数の車両を登録して、それぞれの維持費や車検日を管理できます。</p>
+        </div>
+        <button id="btnOpenAddVehicleModal" type="button" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-3.5 py-2 rounded-lg transition-colors">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>車両を追加</span>
+        </button>
+      </div>
+
+      <div id="vehiclesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB 4: SETTINGS & DATA -->
+    <section id="tab-settings" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Budget Settings -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex items-center gap-2">
+            <i data-lucide="target" class="w-5 h-5 text-blue-600"></i>
+            <h2 class="text-base font-bold text-slate-900">月間予算設定</h2>
+          </div>
+          <p class="text-xs text-slate-500">ダッシュボードの予算進捗バーに反映されます。</p>
+          <form id="budgetForm" class="space-y-3">
+            <div>
+              <label for="monthlyBudgetInput" class="block text-xs font-semibold text-slate-700 mb-1">1ヶ月の目標予算（円）</label>
+              <input id="monthlyBudgetInput" type="number" min="0" step="1000" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors">
+              予算を保存
+            </button>
+          </form>
+        </div>
+
+        <!-- Export / Import / Reset -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2">
+              <i data-lucide="database" class="w-5 h-5 text-emerald-600"></i>
+              <h2 class="text-base font-bold text-slate-900">データのバックアップ・初期化</h2>
+            </div>
+            <span id="storageStatusBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">確認中...</span>
+          </div>
+          <p class="text-xs text-slate-500">入力データはブラウザ（IndexedDB＋LocalStorage）に自動保存されます。プレビュー画面や一部の一時閲覧環境では閉じると消えるため、継続利用時はURL公開（GitHub Pages等）またはJSONバックアップをご利用ください。</p>
+
+          <div class="flex flex-wrap gap-2.5">
+            <button id="btnExportCsv" type="button" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-3.5 py-2 rounded-lg transition-colors">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+              <span>CSVエクスポート</span>
+            </button>
+            <button id="btnExportJson" type="button" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold px-3.5 py-2 rounded-lg transition-colors">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>JSONバックアップ</span>
+            </button>
+            <label class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold px-3.5 py-2 rounded-lg cursor-pointer transition-colors">
+              <i data-lucide="upload" class="w-4 h-4"></i>
+              <span>JSON復元</span>
+              <input id="importJsonInput" type="file" accept=".json" class="hidden" />
+            </label>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex flex-wrap gap-2.5">
+            <button id="btnResetEmpty" type="button" class="inline-flex items-center gap-1.5 border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              <span>記録をすべて空にする</span>
+            </button>
+            <button id="btnRestoreSample" type="button" class="inline-flex items-center gap-1.5 border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              <span>サンプルデータに戻す</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- iPhone PWA Guide Card -->
+      <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-5 space-y-2.5">
+        <div class="flex items-center gap-2">
+          <i data-lucide="smartphone" class="w-5 h-5 text-blue-600"></i>
+          <h2 class="text-base font-bold text-slate-900">iPhoneのホーム画面に追加する（アプリ化）</h2>
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          このHTMLファイルをGitHub PagesやNetlify等の無料ホスティングにアップロードしてiPhoneのSafariで開き、画面下の<strong>共有ボタン（□↑）</strong> → <strong>「ホーム画面に追加」</strong>をタップすると、専用アイコン付き・フルスクリーンでアプリのように起動できます。
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal: Add / Edit Expense Record -->
+  <div id="recordModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200">
+        <h3 id="recordModalTitle" class="text-base font-bold text-slate-900">記録を追加</h3>
+        <button type="button" id="btnCloseRecordModal" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="recordForm" class="p-5 space-y-4">
+        <input type="hidden" id="recordIdInput" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="recordDateInput" class="block text-xs font-semibold text-slate-700 mb-1">日付 *</label>
+            <input id="recordDateInput" type="date" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label for="recordVehicleInput" class="block text-xs font-semibold text-slate-700 mb-1">車両 *</label>
+            <select id="recordVehicleInput" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="recordCategoryInput" class="block text-xs font-semibold text-slate-700 mb-1">カテゴリ *</label>
+            <select id="recordCategoryInput" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+          </div>
+          <div>
+            <label for="recordAmountInput" class="block text-xs font-semibold text-slate-700 mb-1">金額（円） *</label>
+            <input id="recordAmountInput" type="number" min="0" step="1" required placeholder="例: 5800" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+
+        <!-- Fuel-specific fields -->
+        <div id="fuelFieldsGroup" class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3.5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-emerald-800 flex items-center gap-1.5">
+              <i data-lucide="fuel" class="w-3.5 h-3.5"></i>
+              給油詳細（燃費計算用）
+            </span>
+            <label class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-900 cursor-pointer">
+              <input id="recordFullTankInput" type="checkbox" checked class="rounded text-emerald-600 focus:ring-emerald-500" />
+              <span>満タン給油</span>
+            </label>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label for="recordLitersInput" class="block text-xs font-medium text-emerald-900 mb-1">給油量 (L)</label>
+              <input id="recordLitersInput" type="number" min="0" step="0.01" placeholder="32.5" class="w-full px-2.5 py-1.5 text-sm bg-white border border-emerald-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div>
+              <label for="recordUnitPriceInput" class="block text-xs font-medium text-emerald-900 mb-1">単価 (円/L)</label>
+              <input id="recordUnitPriceInput" type="number" min="0" step="1" placeholder="175" class="w-full px-2.5 py-1.5 text-sm bg-white border border-emerald-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div>
+              <label for="recordOdometerInput" class="block text-xs font-medium text-emerald-900 mb-1">総走行距離 (km)</label>
+              <input id="recordOdometerInput" type="number" min="0" step="1" placeholder="45200" class="w-full px-2.5 py-1.5 text-sm bg-white border border-emerald-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label for="recordMemoInput" class="block text-xs font-semibold text-slate-700 mb-1">メモ・店舗名</label>
+          <input id="recordMemoInput" type="text" placeholder="例: ENEOS 京都市内SS / オイル交換など" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button type="button" id="btnCancelRecordModal" class="px-4 py-2 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors">キャンセル</button>
+          <button type="submit" class="px-5 py-2 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm transition-colors">保存する</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Vehicle -->
+  <div id="vehicleModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200">
+        <h3 id="vehicleModalTitle" class="text-base font-bold text-slate-900">車両を追加</h3>
+        <button type="button" id="btnCloseVehicleModal" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="vehicleForm" class="p-5 space-y-4">
+        <input type="hidden" id="vehicleIdInput" />
+        <div>
+          <label for="vehicleNameInput" class="block text-xs font-semibold text-slate-700 mb-1">車両名・愛称 *</label>
+          <input id="vehicleNameInput" type="text" required placeholder="例: プリウス / N-BOX" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="vehicleFuelTypeInput" class="block text-xs font-semibold text-slate-700 mb-1">燃料タイプ</label>
+            <select id="vehicleFuelTypeInput" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="レギュラー">レギュラー</option>
+              <option value="ハイオク">ハイオク</option>
+              <option value="軽油">軽油</option>
+              <option value="電気(EV)">電気(EV)</option>
+            </select>
+          </div>
+          <div>
+            <label for="vehicleOdometerInput" class="block text-xs font-semibold text-slate-700 mb-1">現在走行距離 (km)</label>
+            <input id="vehicleOdometerInput" type="number" min="0" step="1" placeholder="32000" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+        <div>
+          <label for="vehicleInspectionInput" class="block text-xs font-semibold text-slate-700 mb-1">次回車検満了日</label>
+          <input id="vehicleInspectionInput" type="date" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <div>
+          <label for="vehicleNoteInput" class="block text-xs font-semibold text-slate-700 mb-1">メモ（ナンバー・型式など）</label>
+          <input id="vehicleNoteInput" type="text" placeholder="例: 普通車 / 2022年式" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button type="button" id="btnCancelVehicleModal" class="px-4 py-2 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors">キャンセル</button>
+          <button type="submit" class="px-5 py-2 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg shadow-sm transition-colors">保存する</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Confirmation Dialog (replaces confirm()) -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-sm p-5 space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-9 h-9 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 id="confirmTitle" class="text-base font-bold text-slate-900">確認</h3>
+          <p id="confirmMessage" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2">
+        <button type="button" id="btnConfirmCancel" class="px-3.5 py-2 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg">キャンセル</button>
+        <button type="button" id="btnConfirmOk" class="px-3.5 py-2 text-sm font-semibold text-white bg-red-600 hover:bg-red-700 rounded-lg">実行する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 bg-slate-900 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg transition-opacity">
+    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    // =========================================================
+    // Constants & Categories
+    // =========================================================
+    const STORAGE_KEY = 'mycar_kakeibo_v1';
+    const TODAY_STR = '2026-12-08';
+
+    const CATEGORIES = [
+      { id: 'fuel', label: '給油', color: '#10b981', badgeBg: 'bg-emerald-100 text-emerald-800', icon: 'fuel' },
+      { id: 'parking_toll', label: '駐車場・高速代', color: '#3b82f6', badgeBg: 'bg-blue-100 text-blue-800', icon: 'navigation' },
+      { id: 'maintenance', label: '整備・消耗品', color: '#f59e0b', badgeBg: 'bg-amber-100 text-amber-800', icon: 'wrench' },
+      { id: 'inspection', label: '車検・法定点検', color: '#8b5cf6', badgeBg: 'bg-violet-100 text-violet-800', icon: 'clipboard-check' },
+      { id: 'insurance', label: '自動車保険', color: '#ec4899', badgeBg: 'bg-pink-100 text-pink-800', icon: 'shield-check' },
+      { id: 'tax', label: '税金', color: '#ef4444', badgeBg: 'bg-red-100 text-red-800', icon: 'landmark' },
+      { id: 'wash_goods', label: '洗車・カー用品', color: '#06b6d4', badgeBg: 'bg-cyan-100 text-cyan-800', icon: 'sparkles' },
+      { id: 'loan_other', label: 'ローン・その他', color: '#64748b', badgeBg: 'bg-slate-100 text-slate-800', icon: 'receipt' }
+    ];
+
+    const CATEGORY_MAP = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
+
+    function getDefaultData() {
+      return {
+        monthlyBudget: 35000,
+        vehicles: [
+          {
+            id: 'v1',
+            name: 'マイカー（普通車）',
+            fuelType: 'レギュラー',
+            odometer: 42850,
+            inspectionDate: '2027-06-15',
+            note: '日常・週末ドライブ用'
+          }
+        ],
+        records: [
+          { id: 'r1', vehicleId: 'v1', date: '2026-12-06', category: 'fuel', amount: 5695, liters: 33.5, unitPrice: 170, odometer: 42850, fullTank: true, memo: 'ENEOS 京都南SS' },
+          { id: 'r2', vehicleId: 'v1', date: '2026-12-03', category: 'parking_toll', amount: 2400, memo: '名神高速 ETC利用' },
+          { id: 'r3', vehicleId: 'v1', date: '2026-12-01', category: 'insurance', amount: 6850, memo: '自動車保険（月払い）' },
+          { id: 'r4', vehicleId: 'v1', date: '2026-11-24', category: 'fuel', amount: 5984, liters: 35.2, unitPrice: 170, odometer: 42210, fullTank: true, memo: '出光 桂川SS' },
+          { id: 'r5', vehicleId: 'v1', date: '2026-11-15', category: 'wash_goods', amount: 1500, memo: '手洗い洗車・撥水コート' },
+          { id: 'r6', vehicleId: 'v1', date: '2026-11-08', category: 'fuel', amount: 5408, liters: 32.0, unitPrice: 169, odometer: 41580, fullTank: true, memo: 'ENEOS 京都南SS' },
+          { id: 'r7', vehicleId: 'v1', date: '2026-11-01', category: 'insurance', amount: 6850, memo: '自動車保険（月払い）' },
+          { id: 'r8', vehicleId: 'v1', date: '2026-10-19', category: 'maintenance', amount: 7200, memo: 'エンジンオイル・エレメント交換' },
+          { id: 'r9', vehicleId: 'v1', date: '2026-10-12', category: 'fuel', amount: 5610, liters: 33.0, unitPrice: 170, odometer: 40960, fullTank: true, memo: 'コスモ石油 SS' },
+          { id: 'r10', vehicleId: 'v1', date: '2026-09-20', category: 'fuel', amount: 5780, liters: 34.0, unitPrice: 170, odometer: 40320, fullTank: true, memo: 'ENEOS 京都南SS' },
+          { id: 'r11', vehicleId: 'v1', date: '2026-05-18', category: 'tax', amount: 36000, memo: '自動車税（年額）' }
+        ]
+      };
+    }
+
+    // =========================================================
+    // State Management
+    // =========================================================
+    let state = {
+      data: getDefaultData(),
+      activeTab: 'dashboard',
+      selectedVehicle: 'all',
+      selectedPeriod: 'thisMonth',
+      searchQuery: '',
+      categoryFilter: 'all',
+      sortBy: 'dateDesc'
+    };
+
+    let charts = {
+      monthly: null,
+      doughnut: null,
+      fuel: null
+    };
+
+    let confirmCallback = null;
+
+    const IDB_NAME = 'mycar_kakeibo_db';
+    const IDB_STORE = 'app_state';
+    let storageStatus = { localStorage: false, indexedDB: false };
+
+    function openIdb() {
+      return new Promise((resolve, reject) => {
+        if (typeof indexedDB === 'undefined') {
+          reject(new Error('IndexedDB unavailable'));
+          return;
+        }
+        try {
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) {
+              db.createObjectStore(IDB_STORE);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    async function loadFromIdb() {
+      try {
+        const db = await openIdb();
+        storageStatus.indexedDB = true;
+        return await new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).get(STORAGE_KEY);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+      } catch (e) {
+        storageStatus.indexedDB = false;
+        return null;
+      }
+    }
+
+    async function saveToIdb(dataObj) {
+      try {
+        const db = await openIdb();
+        storageStatus.indexedDB = true;
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(dataObj, STORAGE_KEY);
+      } catch (e) {
+        // Ignore IDB errors in restricted environments
+      }
+    }
+
+    function updateStorageBadge() {
+      const badge = document.getElementById('storageStatusBadge');
+      if (!badge) return;
+      if (storageStatus.indexedDB || storageStatus.localStorage) {
+        const mode = storageStatus.indexedDB && storageStatus.localStorage
+          ? '自動保存: 有効 (二重保存)'
+          : storageStatus.indexedDB
+            ? '自動保存: 有効 (IndexedDB)'
+            : '自動保存: 有効 (LocalStorage)';
+        badge.textContent = mode;
+        badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+      } else {
+        badge.textContent = '一時モード（保存制限環境）';
+        badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800';
+      }
+    }
+
+    async function loadData() {
+      let loaded = null;
+
+      // 1. Try IndexedDB first (more persistent on iOS PWA)
+      const idbData = await loadFromIdb();
+      if (idbData && Array.isArray(idbData.vehicles) && Array.isArray(idbData.records)) {
+        loaded = idbData;
+      }
+
+      // 2. Try localStorage
+      try {
+        const testKey = STORAGE_KEY + '_test';
+        localStorage.setItem(testKey, '1');
+        localStorage.removeItem(testKey);
+        storageStatus.localStorage = true;
+        if (!loaded) {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.vehicles) && Array.isArray(parsed.records)) {
+              loaded = parsed;
+            }
+          }
+        }
+      } catch (e) {
+        storageStatus.localStorage = false;
+      }
+
+      // Request persistent storage so iOS/browsers avoid evicting data
+      if (navigator.storage && typeof navigator.storage.persist === 'function') {
+        try { await navigator.storage.persist(); } catch (e) {}
+      }
+
+      state.data = loaded || getDefaultData();
+      if (loaded) {
+        saveData();
+      }
+      updateStorageBadge();
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
+        storageStatus.localStorage = true;
+      } catch (e) {
+        // Ignore storage errors
+      }
+      saveToIdb(state.data);
+      updateStorageBadge();
+    }
+
+    // =========================================================
+    // Helpers & Formatters
+    // =========================================================
+    function formatYen(val) {
+      const n = Number(val) || 0;
+      return '¥' + Math.round(n).toLocaleString('ja-JP');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function generateId(prefix) {
+      return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    function openConfirm(title, message, onOk) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      confirmCallback = onOk;
+      const modal = document.getElementById('confirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirm() {
+      const modal = document.getElementById('confirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      confirmCallback = null;
+    }
+
+    function filterByPeriod(records, period) {
+      if (period === 'thisMonth') {
+        return records.filter(r => r.date && r.date.startsWith('2026-12'));
+      }
+      if (period === 'lastMonth') {
+        return records.filter(r => r.date && r.date.startsWith('2026-11'));
+      }
+      if (period === 'thisYear') {
+        return records.filter(r => r.date && r.date.startsWith('2026-'));
+      }
+      return records;
+    }
+
+    function getScopedRecords(applyPeriod = true) {
+      let recs = state.data.records;
+      if (state.selectedVehicle !== 'all') {
+        recs = recs.filter(r => r.vehicleId === state.selectedVehicle);
+      }
+      if (applyPeriod) {
+        recs = filterByPeriod(recs, state.selectedPeriod);
+      }
+      return recs;
+    }
+
+    // Compute fuel economy segments per vehicle from full-tank records with odometer
+    function computeFuelSegments(allRecords) {
+      const segments = [];
+      const vehicleIds = [...new Set(allRecords.map(r => r.vehicleId))];
+
+      vehicleIds.forEach(vid => {
+        const fuelRecs = allRecords
+          .filter(r => r.vehicleId === vid && r.category === 'fuel' && Number(r.odometer) > 0 && Number(r.liters) > 0)
+          .sort((a, b) => a.date.localeCompare(b.date) || Number(a.odometer) - Number(b.odometer));
+
+        let prevFullOdo = null;
+        let accumulatedLiters = 0;
+
+        fuelRecs.forEach(r => {
+          const odo = Number(r.odometer);
+          const liters = Number(r.liters);
+          if (prevFullOdo === null) {
+            if (r.fullTank) {
+              prevFullOdo = odo;
+              accumulatedLiters = 0;
+            }
+            return;
+          }
+          accumulatedLiters += liters;
+          if (r.fullTank && odo > prevFullOdo && accumulatedLiters > 0) {
+            const dist = odo - prevFullOdo;
+            const kml = dist / accumulatedLiters;
+            segments.push({
+              recordId: r.id,
+              vehicleId: vid,
+              date: r.date,
+              distance: dist,
+              liters: accumulatedLiters,
+              kml: kml
+            });
+            prevFullOdo = odo;
+            accumulatedLiters = 0;
+          }
+        });
+      });
+
+      return segments.sort((a, b) => a.date.localeCompare(b.date));
+    }
+
+    // =========================================================
+    // Rendering: Selectors & Navigation
+    // =========================================================
+    function populateVehicleSelectors() {
+      const globalSel = document.getElementById('globalVehicleSelect');
+      const modalSel = document.getElementById('recordVehicleInput');
+      const prevGlobal = state.selectedVehicle;
+
+      globalSel.innerHTML = '<option value="all">すべての車両</option>';
+      modalSel.innerHTML = '';
+
+      state.data.vehicles.forEach(v => {
+        const opt1 = document.createElement('option');
+        opt1.value = v.id;
+        opt1.textContent = v.name;
+        globalSel.appendChild(opt1);
+
+        const opt2 = document.createElement('option');
+        opt2.value = v.id;
+        opt2.textContent = v.name;
+        modalSel.appendChild(opt2);
+      });
+
+      if (prevGlobal === 'all' || state.data.vehicles.some(v => v.id === prevGlobal)) {
+        globalSel.value = prevGlobal;
+      } else {
+        state.selectedVehicle = 'all';
+        globalSel.value = 'all';
+      }
+    }
+
+    function populateCategorySelectors() {
+      const filterSel = document.getElementById('categoryFilterSelect');
+      const modalSel = document.getElementById('recordCategoryInput');
+
+      filterSel.innerHTML = '<option value="all">すべてのカテゴリ</option>';
+      modalSel.innerHTML = '';
+
+      CATEGORIES.forEach(c => {
+        const opt1 = document.createElement('option');
+        opt1.value = c.id;
+        opt1.textContent = c.label;
+        filterSel.appendChild(opt1);
+
+        const opt2 = document.createElement('option');
+        opt2.value = c.id;
+        opt2.textContent = c.label;
+        modalSel.appendChild(opt2);
+      });
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const isTarget = btn.dataset.tab === tabName;
+        btn.classList.toggle('tab-active', isTarget);
+        btn.classList.toggle('tab-inactive', !isTarget);
+      });
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
+      });
+
+      const periodWrap = document.getElementById('periodFilterWrap');
+      periodWrap.classList.toggle('hidden', tabName === 'vehicles' || tabName === 'settings');
+
+      renderActiveTab();
+    }
+
+    function renderActiveTab() {
+      if (state.activeTab === 'dashboard') {
+        renderDashboard();
+      } else if (state.activeTab === 'history') {
+        renderHistory();
+      } else if (state.activeTab === 'vehicles') {
+        renderVehicles();
+      } else if (state.activeTab === 'settings') {
+        renderSettings();
+      }
+      lucide.createIcons();
+    }
+
+    // =========================================================
+    // Rendering: Dashboard
+    // =========================================================
+    function renderDashboard() {
+      const scoped = getScopedRecords(true);
+      const allVehicleScoped = getScopedRecords(false);
+
+      // KPI 1: Total Spend & Budget
+      const totalSpend = scoped.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+      document.getElementById('kpiTotalSpend').textContent = formatYen(totalSpend);
+
+      const budget = Number(state.data.monthlyBudget) || 0;
+      const budgetInfoEl = document.getElementById('kpiBudgetInfo');
+      if (state.selectedPeriod === 'thisMonth' || state.selectedPeriod === 'lastMonth') {
+        budgetInfoEl.classList.remove('hidden');
+        const pct = budget > 0 ? Math.round((totalSpend / budget) * 100) : 0;
+        const barWidth = Math.min(pct, 100);
+        document.getElementById('kpiBudgetPercent').textContent = budget > 0 ? `${pct}% (${formatYen(budget)})` : '未設定';
+        const bar = document.getElementById('kpiBudgetBar');
+        bar.style.width = `${barWidth}%`;
+        bar.className = `h-1.5 rounded-full transition-all duration-300 ${pct > 100 ? 'bg-red-500' : pct > 80 ? 'bg-amber-500' : 'bg-blue-600'}`;
+      } else {
+        budgetInfoEl.classList.add('hidden');
+      }
+
+      // KPI 2: Fuel Economy & Fuel Spend
+      const fuelRecords = scoped.filter(r => r.category === 'fuel');
+      const fuelSpend = fuelRecords.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+      const fuelLiters = fuelRecords.reduce((sum, r) => sum + (Number(r.liters) || 0), 0);
+      document.getElementById('kpiFuelSub').textContent = `給油費: ${formatYen(fuelSpend)} / ${fuelLiters.toFixed(1)} L`;
+
+      const allSegments = computeFuelSegments(allVehicleScoped);
+      const periodRecordIds = new Set(scoped.map(r => r.id));
+      const periodSegments = allSegments.filter(s => periodRecordIds.has(s.recordId));
+      const targetSegments = periodSegments.length > 0 ? periodSegments : allSegments;
+
+      if (targetSegments.length > 0) {
+        const totalDist = targetSegments.reduce((s, x) => s + x.distance, 0);
+        const totalLit = targetSegments.reduce((s, x) => s + x.liters, 0);
+        const avgKml = totalLit > 0 ? (totalDist / totalLit) : 0;
+        document.getElementById('kpiAvgFuel').textContent = avgKml > 0 ? `${avgKml.toFixed(1)} km/L` : '-- km/L';
+      } else {
+        document.getElementById('kpiAvgFuel').textContent = '-- km/L';
+      }
+
+      // KPI 3: Cost per km
+      const odoRecs = scoped.filter(r => Number(r.odometer) > 0).map(r => Number(r.odometer));
+      let periodDist = periodSegments.reduce((s, x) => s + x.distance, 0);
+      if (periodDist === 0 && odoRecs.length >= 2) {
+        periodDist = Math.max(...odoRecs) - Math.min(...odoRecs);
+      }
+      if (periodDist > 0 && totalSpend > 0) {
+        document.getElementById('kpiCostPerKm').textContent = `${(totalSpend / periodDist).toFixed(1)} 円/km`;
+        document.getElementById('kpiDistanceSub').textContent = `対象走行距離: ${periodDist.toLocaleString('ja-JP')} km`;
+      } else {
+        document.getElementById('kpiCostPerKm').textContent = '-- 円/km';
+        document.getElementById('kpiDistanceSub').textContent = '満タン給油2回以上で算出';
+      }
+
+      // KPI 4: Next Inspection Countdown
+      const targetVehicles = state.selectedVehicle === 'all'
+        ? state.data.vehicles
+        : state.data.vehicles.filter(v => v.id === state.selectedVehicle);
+
+      const todayMs = new Date(TODAY_STR + 'T00:00:00').getTime();
+      const upcoming = targetVehicles
+        .filter(v => v.inspectionDate)
+        .map(v => ({
+          name: v.name,
+          days: Math.ceil((new Date(v.inspectionDate + 'T00:00:00').getTime() - todayMs) / (1000 * 60 * 60 * 24))
+        }))
+        .sort((a, b) => a.days - b.days);
+
+      if (upcoming.length > 0) {
+        const next = upcoming[0];
+        document.getElementById('kpiInspectionDays').textContent = next.days >= 0 ? `あと ${next.days}日` : `${Math.abs(next.days)}日超過`;
+      } else {
+        document.getElementById('kpiInspectionDays').textContent = '未設定';
+      }
+      document.getElementById('kpiRecordCount').textContent = `対象レコード: ${scoped.length}件`;
+
+      renderCharts(scoped, allVehicleScoped, allSegments);
+      renderRecentList(scoped);
+    }
+
+    function renderCharts(scoped, allVehicleScoped, allSegments) {
+      // 1. Monthly Trend (2026-01 to 2026-12)
+      const months = Array.from({ length: 12 }, (_, i) => `2026-${String(i + 1).padStart(2, '0')}`);
+      const monthLabels = months.map((_, i) => `${i + 1}月`);
+      const fuelByMonth = months.map(m =>
+        allVehicleScoped.filter(r => r.date.startsWith(m) && r.category === 'fuel').reduce((s, r) => s + (Number(r.amount) || 0), 0)
+      );
+      const otherByMonth = months.map(m =>
+        allVehicleScoped.filter(r => r.date.startsWith(m) && r.category !== 'fuel').reduce((s, r) => s + (Number(r.amount) || 0), 0)
+      );
+
+      const monthlyCtx = document.getElementById('monthlyTrendChart').getContext('2d');
+      if (charts.monthly) charts.monthly.destroy();
+      charts.monthly = new Chart(monthlyCtx, {
+        type: 'bar',
+        data: {
+          labels: monthLabels,
+          datasets: [
+            { label: '給油費', data: fuelByMonth, backgroundColor: '#10b981', borderRadius: 4 },
+            { label: 'その他維持費', data: otherByMonth, backgroundColor: '#3b82f6', borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', align: 'end', labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: ctx => `${ctx.dataset.label}: ${formatYen(ctx.raw)}`
+              }
+            }
+          },
+          scales: {
+            x: { stacked: true, grid: { display: false } },
+            y: {
+              stacked: true,
+              beginAtZero: true,
+              ticks: { callback: v => '¥' + v.toLocaleString('ja-JP') }
+            }
+          }
+        }
+      });
+
+      // 2. Category Doughnut
+      const catTotals = CATEGORIES.map(c => ({
+        ...c,
+        total: scoped.filter(r => r.category === c.id).reduce((s, r) => s + (Number(r.amount) || 0), 0)
+      })).filter(c => c.total > 0);
+
+      const doughnutCtx = document.getElementById('categoryDoughnutChart').getContext('2d');
+      if (charts.doughnut) charts.doughnut.destroy();
+
+      if (catTotals.length === 0) {
+        charts.doughnut = new Chart(doughnutCtx, {
+          type: 'doughnut',
+          data: { labels: ['データなし'], datasets: [{ data: [1], backgroundColor: ['#e2e8f0'] }] },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { enabled: false } } }
+        });
+        document.getElementById('categoryLegend').innerHTML = '<p class="text-slate-400 text-center py-2">この期間の支出はありません</p>';
+      } else {
+        const sumTotal = catTotals.reduce((s, c) => s + c.total, 0);
+        charts.doughnut = new Chart(doughnutCtx, {
+          type: 'doughnut',
+          data: {
+            labels: catTotals.map(c => c.label),
+            datasets: [{
+              data: catTotals.map(c => c.total),
+              backgroundColor: catTotals.map(c => c.color),
+              borderWidth: 2,
+              borderColor: '#ffffff'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '64%',
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: ctx => `${ctx.label}: ${formatYen(ctx.raw)}` } }
+            }
+          }
+        });
+
+        document.getElementById('categoryLegend').innerHTML = catTotals
+          .sort((a, b) => b.total - a.total)
+          .map(c => {
+            const pct = sumTotal > 0 ? Math.round((c.total / sumTotal) * 100) : 0;
+            return `
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color:${c.color}"></span>
+                  <span class="truncate text-slate-700 font-medium">${escapeHtml(c.label)}</span>
+                </div>
+                <div class="text-slate-600 shrink-0 font-semibold">${formatYen(c.total)} <span class="text-slate-400 font-normal">(${pct}%)</span></div>
+              </div>
+            `;
+          }).join('');
+      }
+
+      // 3. Fuel Efficiency Line Chart
+      const fuelCtx = document.getElementById('fuelEfficiencyChart').getContext('2d');
+      if (charts.fuel) charts.fuel.destroy();
+
+      const recentSegs = allSegments.slice(-12);
+      charts.fuel = new Chart(fuelCtx, {
+        type: 'line',
+        data: {
+          labels: recentSegs.length > 0 ? recentSegs.map(s => s.date.slice(5)) : ['データなし'],
+          datasets: [{
+            label: '実燃費 (km/L)',
+            data: recentSegs.length > 0 ? recentSegs.map(s => Number(s.kml.toFixed(1))) : [0],
+            borderColor: '#10b981',
+            backgroundColor: 'rgba(16, 185, 129, 0.12)',
+            fill: true,
+            tension: 0.3,
+            pointRadius: recentSegs.length > 0 ? 4 : 0,
+            pointBackgroundColor: '#059669'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: ctx => `${ctx.raw} km/L` } }
+          },
+          scales: {
+            x: { grid: { display: false } },
+            y: { beginAtZero: false, suggestedMin: 10, ticks: { callback: v => `${v} km/L` } }
+          }
+        }
+      });
+    }
+
+    function renderRecentList(scoped) {
+      const container = document.getElementById('recentRecordsList');
+      const sorted = [...scoped].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
+      if (sorted.length === 0) {
+        container.innerHTML = '<div class="text-center py-8 text-xs text-slate-400">表示できる記録がありません</div>';
+        return;
+      }
+
+      container.innerHTML = sorted.map(r => {
+        const cat = CATEGORY_MAP[r.category] || CATEGORY_MAP.loan_other;
+        return `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-100 hover:border-slate-200 transition-colors">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-8 h-8 rounded-lg ${cat.badgeBg} flex items-center justify-center shrink-0">
+                <i data-lucide="${cat.icon}" class="w-4 h-4"></i>
+              </span>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-slate-800 truncate">${escapeHtml(r.memo || cat.label)}</div>
+                <div class="text-[11px] text-slate-500">${escapeHtml(r.date)} · ${escapeHtml(cat.label)}</div>
+              </div>
+            </div>
+            <div class="text-sm font-bold text-slate-900 shrink-0">${formatYen(r.amount)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================
+    // Rendering: History Table
+    // =========================================================
+    function renderHistory() {
+      let recs = getScopedRecords(true);
+      const q = state.searchQuery.trim().toLowerCase();
+      if (q) {
+        recs = recs.filter(r =>
+          (r.memo || '').toLowerCase().includes(q) ||
+          (CATEGORY_MAP[r.category]?.label || '').toLowerCase().includes(q)
+        );
+      }
+      if (state.categoryFilter !== 'all') {
+        recs = recs.filter(r => r.category === state.categoryFilter);
+      }
+
+      recs = [...recs].sort((a, b) => {
+        if (state.sortBy === 'dateDesc') return b.date.localeCompare(a.date);
+        if (state.sortBy === 'dateAsc') return a.date.localeCompare(b.date);
+        if (state.sortBy === 'amountDesc') return (Number(b.amount) || 0) - (Number(a.amount) || 0);
+        if (state.sortBy === 'amountAsc') return (Number(a.amount) || 0) - (Number(b.amount) || 0);
+        return 0;
+      });
+
+      const total = recs.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      document.getElementById('historyFilteredTotal').textContent = formatYen(total);
+
+      const tbody = document.getElementById('historyTableBody');
+      const empty = document.getElementById('historyEmptyState');
+
+      if (recs.length === 0) {
+        tbody.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      const vehicleMap = Object.fromEntries(state.data.vehicles.map(v => [v.id, v.name]));
+      const segmentsMap = Object.fromEntries(computeFuelSegments(state.data.records).map(s => [s.recordId, s]));
+
+      tbody.innerHTML = recs.map(r => {
+        const cat = CATEGORY_MAP[r.category] || CATEGORY_MAP.loan_other;
+        const vName = vehicleMap[r.vehicleId] || '未設定';
+        const seg = segmentsMap[r.id];
+        let extra = '';
+        if (r.category === 'fuel') {
+          const parts = [];
+          if (r.liters) parts.push(`${r.liters}L`);
+          if (r.unitPrice) parts.push(`@${r.unitPrice}円`);
+          if (r.odometer) parts.push(`${Number(r.odometer).toLocaleString('ja-JP')}km`);
+          if (seg) parts.push(`<span class="inline-block bg-emerald-50 text-emerald-700 font-semibold px-1.5 py-0.5 rounded">${seg.kml.toFixed(1)} km/L</span>`);
+          if (parts.length > 0) extra = `<div class="text-xs text-slate-500 mt-0.5 flex flex-wrap items-center gap-1.5">${parts.join(' · ')}</div>`;
+        }
+
+        return `
+          <tr class="hover:bg-slate-50/80 transition-colors">
+            <td class="py-3 px-4 whitespace-nowrap text-slate-700 font-medium">${escapeHtml(r.date)}</td>
+            <td class="py-3 px-4 whitespace-nowrap text-slate-600 text-xs">${escapeHtml(vName)}</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold ${cat.badgeBg}">
+                ${escapeHtml(cat.label)}
+              </span>
+            </td>
+            <td class="py-3 px-4">
+              <div class="text-slate-900 font-medium">${escapeHtml(r.memo || '-')}</div>
+              ${extra}
+            </td>
+            <td class="py-3 px-4 text-right whitespace-nowrap font-bold text-slate-900">${formatYen(r.amount)}</td>
+            <td class="py-3 px-4 text-right whitespace-nowrap">
+              <button type="button" data-action="edit-record" data-id="${escapeHtml(r.id)}" class="text-slate-400 hover:text-blue-600 p-1 rounded" title="編集">
+                <i data-lucide="pencil" class="w-4 h-4"></i>
+              </button>
+              <button type="button" data-action="delete-record" data-id="${escapeHtml(r.id)}" class="text-slate-400 hover:text-red-600 p-1 rounded ml-1" title="削除">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // =========================================================
+    // Rendering: Vehicles
+    // =========================================================
+    function renderVehicles() {
+      const grid = document.getElementById('vehiclesGrid');
+      const todayMs = new Date(TODAY_STR + 'T00:00:00').getTime();
+
+      grid.innerHTML = state.data.vehicles.map(v => {
+        const vRecs = state.data.records.filter(r => r.vehicleId === v.id);
+        const totalSpend = vRecs.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+        let inspectionBadge = '<span class="text-xs text-slate-400">未設定</span>';
+        if (v.inspectionDate) {
+          const days = Math.ceil((new Date(v.inspectionDate + 'T00:00:00').getTime() - todayMs) / (1000 * 60 * 60 * 24));
+          const badgeCls = days <= 30 ? 'bg-red-100 text-red-700' : days <= 90 ? 'bg-amber-100 text-amber-800' : 'bg-blue-50 text-blue-700';
+          inspectionBadge = `<span class="px-2 py-0.5 rounded-full text-xs font-semibold ${badgeCls}">${escapeHtml(v.inspectionDate)} (${days >= 0 ? `あと${days}日` : `${Math.abs(days)}日超過`})</span>`;
+        }
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+                  <i data-lucide="car-front" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-slate-900">${escapeHtml(v.name)}</h3>
+                  <p class="text-xs text-slate-500">${escapeHtml(v.fuelType)} ${v.note ? '· ' + escapeHtml(v.note) : ''}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1">
+                <button type="button" data-action="edit-vehicle" data-id="${escapeHtml(v.id)}" class="p-1.5 text-slate-400 hover:text-blue-600 rounded-lg" title="編集">
+                  <i data-lucide="pencil" class="w-4 h-4"></i>
+                </button>
+                <button type="button" data-action="delete-vehicle" data-id="${escapeHtml(v.id)}" class="p-1.5 text-slate-400 hover:text-red-600 rounded-lg" title="削除">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-100 text-xs">
+              <div>
+                <div class="text-slate-400">総走行距離</div>
+                <div class="font-bold text-slate-800 mt-0.5">${v.odometer ? Number(v.odometer).toLocaleString('ja-JP') + ' km' : '--'}</div>
+              </div>
+              <div>
+                <div class="text-slate-400">累計維持費</div>
+                <div class="font-bold text-slate-800 mt-0.5">${formatYen(totalSpend)}</div>
+              </div>
+              <div>
+                <div class="text-slate-400">記録件数</div>
+                <div class="font-bold text-slate-800 mt-0.5">${vRecs.length}件</div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
+              <span class="text-slate-500 font-medium">次回車検満了日</span>
+              ${inspectionBadge}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================
+    // Rendering: Settings
+    // =========================================================
+    function renderSettings() {
+      document.getElementById('monthlyBudgetInput').value = state.data.monthlyBudget || 0;
+      updateStorageBadge();
+    }
+
+    // =========================================================
+    // Modals: Record Add / Edit
+    // =========================================================
+    function toggleFuelFields() {
+      const cat = document.getElementById('recordCategoryInput').value;
+      const group = document.getElementById('fuelFieldsGroup');
+      group.classList.toggle('hidden', cat !== 'fuel');
+    }
+
+    function openRecordModal(recordId = null) {
+      if (state.data.vehicles.length === 0) {
+        showToast('先に「車両・車検管理」から車両を登録してください');
+        switchTab('vehicles');
+        return;
+      }
+
+      const modal = document.getElementById('recordModal');
+      const title = document.getElementById('recordModalTitle');
+
+      if (recordId) {
+        const rec = state.data.records.find(r => r.id === recordId);
+        if (!rec) return;
+        title.textContent = '記録を編集';
+        document.getElementById('recordIdInput').value = rec.id;
+        document.getElementById('recordDateInput').value = rec.date;
+        document.getElementById('recordVehicleInput').value = rec.vehicleId;
+        document.getElementById('recordCategoryInput').value = rec.category;
+        document.getElementById('recordAmountInput').value = rec.amount;
+        document.getElementById('recordLitersInput').value = rec.liters || '';
+        document.getElementById('recordUnitPriceInput').value = rec.unitPrice || '';
+        document.getElementById('recordOdometerInput').value = rec.odometer || '';
+        document.getElementById('recordFullTankInput').checked = rec.fullTank !== false;
+        document.getElementById('recordMemoInput').value = rec.memo || '';
+      } else {
+        title.textContent = '記録を追加';
+        document.getElementById('recordIdInput').value = '';
+        document.getElementById('recordDateInput').value = TODAY_STR;
+        document.getElementById('recordVehicleInput').value =
+          state.selectedVehicle !== 'all' ? state.selectedVehicle : state.data.vehicles[0].id;
+        document.getElementById('recordCategoryInput').value = 'fuel';
+        document.getElementById('recordAmountInput').value = '';
+        document.getElementById('recordLitersInput').value = '';
+        document.getElementById('recordUnitPriceInput').value = '';
+        document.getElementById('recordOdometerInput').value = '';
+        document.getElementById('recordFullTankInput').checked = true;
+        document.getElementById('recordMemoInput').value = '';
+      }
+
+      toggleFuelFields();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeRecordModal() {
+      const modal = document.getElementById('recordModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================
+    // Modals: Vehicle Add / Edit
+    // =========================================================
+    function openVehicleModal(vehicleId = null) {
+      const modal = document.getElementById('vehicleModal');
+      const title = document.getElementById('vehicleModalTitle');
+
+      if (vehicleId) {
+        const v = state.data.vehicles.find(x => x.id === vehicleId);
+        if (!v) return;
+        title.textContent = '車両情報を編集';
+        document.getElementById('vehicleIdInput').value = v.id;
+        document.getElementById('vehicleNameInput').value = v.name;
+        document.getElementById('vehicleFuelTypeInput').value = v.fuelType || 'レギュラー';
+        document.getElementById('vehicleOdometerInput').value = v.odometer || '';
+        document.getElementById('vehicleInspectionInput').value = v.inspectionDate || '';
+        document.getElementById('vehicleNoteInput').value = v.note || '';
+      } else {
+        title.textContent = '車両を追加';
+        document.getElementById('vehicleIdInput').value = '';
+        document.getElementById('vehicleNameInput').value = '';
+        document.getElementById('vehicleFuelTypeInput').value = 'レギュラー';
+        document.getElementById('vehicleOdometerInput').value = '';
+        document.getElementById('vehicleInspectionInput').value = '';
+        document.getElementById('vehicleNoteInput').value = '';
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeVehicleModal() {
+      const modal = document.getElementById('vehicleModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================
+    // Export Helpers
+    // =========================================================
+    function exportCsv() {
+      const vehicleMap = Object.fromEntries(state.data.vehicles.map(v => [v.id, v.name]));
+      const headers = ['日付', '車両', 'カテゴリ', '金額(円)', '給油量(L)', '単価(円)', '総走行距離(km)', '満タン', 'メモ'];
+      const rows = state.data.records
+        .slice()
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .map(r => [
+          r.date,
+          vehicleMap[r.vehicleId] || '',
+          CATEGORY_MAP[r.category]?.label || r.category,
+          r.amount || 0,
+          r.liters || '',
+          r.unitPrice || '',
+          r.odometer || '',
+          r.category === 'fuel' ? (r.fullTank ? 'はい' : 'いいえ') : '',
+          `"${String(r.memo || '').replace(/"/g, '""')}"`
+        ]);
+
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `mycar_kakeibo_${TODAY_STR}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('CSVファイルをダウンロードしました');
+    }
+
+    function exportJson() {
+      const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `mycar_kakeibo_backup_${TODAY_STR}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('JSONバックアップを保存しました');
+    }
+
+    // =========================================================
+    // Event Listeners
+    // =========================================================
+    function bindEvents() {
+      // Navigation tabs
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      document.getElementById('btnGoToHistory').addEventListener('click', () => switchTab('history'));
+
+      // Global filters
+      document.getElementById('globalVehicleSelect').addEventListener('change', e => {
+        state.selectedVehicle = e.target.value;
+        renderActiveTab();
+      });
+      document.getElementById('periodSelect').addEventListener('change', e => {
+        state.selectedPeriod = e.target.value;
+        renderActiveTab();
+      });
+
+      // History filters
+      document.getElementById('searchInput').addEventListener('input', e => {
+        state.searchQuery = e.target.value;
+        renderHistory();
+        lucide.createIcons();
+      });
+      document.getElementById('categoryFilterSelect').addEventListener('change', e => {
+        state.categoryFilter = e.target.value;
+        renderHistory();
+        lucide.createIcons();
+      });
+      document.getElementById('sortSelect').addEventListener('change', e => {
+        state.sortBy = e.target.value;
+        renderHistory();
+        lucide.createIcons();
+      });
+
+      // Record modal controls
+      document.getElementById('btnOpenAddModal').addEventListener('click', () => openRecordModal(null));
+      document.getElementById('btnCloseRecordModal').addEventListener('click', closeRecordModal);
+      document.getElementById('btnCancelRecordModal').addEventListener('click', closeRecordModal);
+      document.getElementById('recordCategoryInput').addEventListener('change', toggleFuelFields);
+
+      // Auto-calculate amount when liters & unitPrice are entered
+      const autoCalcFuel = () => {
+        const liters = parseFloat(document.getElementById('recordLitersInput').value);
+        const unit = parseFloat(document.getElementById('recordUnitPriceInput').value);
+        if (liters > 0 && unit > 0) {
+          document.getElementById('recordAmountInput').value = Math.round(liters * unit);
+        }
+      };
+      document.getElementById('recordLitersInput').addEventListener('input', autoCalcFuel);
+      document.getElementById('recordUnitPriceInput').addEventListener('input', autoCalcFuel);
+
+      document.getElementById('recordForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const id = document.getElementById('recordIdInput').value;
+        const category = document.getElementById('recordCategoryInput').value;
+        const vehicleId = document.getElementById('recordVehicleInput').value;
+        const odoVal = Number(document.getElementById('recordOdometerInput').value) || 0;
+
+        const payload = {
+          id: id || generateId('r'),
+          vehicleId,
+          date: document.getElementById('recordDateInput').value,
+          category,
+          amount: Number(document.getElementById('recordAmountInput').value) || 0,
+          memo: document.getElementById('recordMemoInput').value.trim()
+        };
+
+        if (category === 'fuel') {
+          payload.liters = Number(document.getElementById('recordLitersInput').value) || 0;
+          payload.unitPrice = Number(document.getElementById('recordUnitPriceInput').value) || 0;
+          payload.odometer = odoVal;
+          payload.fullTank = document.getElementById('recordFullTankInput').checked;
+
+          // Update vehicle's current odometer if larger
+          const targetVeh = state.data.vehicles.find(v => v.id === vehicleId);
+          if (targetVeh && odoVal > (Number(targetVeh.odometer) || 0)) {
+            targetVeh.odometer = odoVal;
+          }
+        }
+
+        if (id) {
+          const idx = state.data.records.findIndex(r => r.id === id);
+          if (idx !== -1) state.data.records[idx] = payload;
+          showToast('記録を更新しました');
+        } else {
+          state.data.records.push(payload);
+          showToast('記録を追加しました');
+        }
+
+        saveData();
+        closeRecordModal();
+        renderActiveTab();
+      });
+
+      // Delegated actions for history table
+      document.getElementById('historyTableBody').addEventListener('click', e => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const id = btn.dataset.id;
+        if (btn.dataset.action === 'edit-record') {
+          openRecordModal(id);
+        } else if (btn.dataset.action === 'delete-record') {
+          openConfirm('記録の削除', 'この支出記録を削除してもよろしいですか？', () => {
+            state.data.records = state.data.records.filter(r => r.id !== id);
+            saveData();
+            renderActiveTab();
+            showToast('記録を削除しました');
+          });
+        }
+      });
+
+      // Vehicle modal controls
+      document.getElementById('btnOpenAddVehicleModal').addEventListener('click', () => openVehicleModal(null));
+      document.getElementById('btnCloseVehicleModal').addEventListener('click', closeVehicleModal);
+      document.getElementById('btnCancelVehicleModal').addEventListener('click', closeVehicleModal);
+
+      document.getElementById('vehicleForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const id = document.getElementById('vehicleIdInput').value;
+        const payload = {
+          id: id || generateId('v'),
+          name: document.getElementById('vehicleNameInput').value.trim(),
+          fuelType: document.getElementById('vehicleFuelTypeInput').value,
+          odometer: Number(document.getElementById('vehicleOdometerInput').value) || 0,
+          inspectionDate: document.getElementById('vehicleInspectionInput').value,
+          note: document.getElementById('vehicleNoteInput').value.trim()
+        };
+
+        if (id) {
+          const idx = state.data.vehicles.findIndex(v => v.id === id);
+          if (idx !== -1) state.data.vehicles[idx] = payload;
+          showToast('車両情報を更新しました');
+        } else {
+          state.data.vehicles.push(payload);
+          showToast('車両を追加しました');
+        }
+
+        saveData();
+        populateVehicleSelectors();
+        closeVehicleModal();
+        renderActiveTab();
+      });
+
+      // Delegated actions for vehicles grid
+      document.getElementById('vehiclesGrid').addEventListener('click', e => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const id = btn.dataset.id;
+        if (btn.dataset.action === 'edit-vehicle') {
+          openVehicleModal(id);
+        } else if (btn.dataset.action === 'delete-vehicle') {
+          if (state.data.vehicles.length <= 1) {
+            showToast('最低1台の車両登録が必要です');
+            return;
+          }
+          openConfirm('車両の削除', 'この車両と関連する記録を削除しますか？', () => {
+            state.data.vehicles = state.data.vehicles.filter(v => v.id !== id);
+            state.data.records = state.data.records.filter(r => r.vehicleId !== id);
+            saveData();
+            populateVehicleSelectors();
+            renderActiveTab();
+            showToast('車両を削除しました');
+          });
+        }
+      });
+
+      // Confirm modal buttons
+      document.getElementById('btnConfirmCancel').addEventListener('click', closeConfirm);
+      document.getElementById('btnConfirmOk').addEventListener('click', () => {
+        if (typeof confirmCallback === 'function') confirmCallback();
+        closeConfirm();
+      });
+
+      // Settings: Budget
+      document.getElementById('budgetForm').addEventListener('submit', e => {
+        e.preventDefault();
+        state.data.monthlyBudget = Number(document.getElementById('monthlyBudgetInput').value) || 0;
+        saveData();
+        showToast('月間予算を保存しました');
+      });
+
+      // Settings: Export / Import / Reset
+      document.getElementById('btnExportCsv').addEventListener('click', exportCsv);
+      document.getElementById('btnExportJson').addEventListener('click', exportJson);
+
+      document.getElementById('importJsonInput').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (parsed && Array.isArray(parsed.vehicles) && Array.isArray(parsed.records)) {
+              state.data = parsed;
+              saveData();
+              populateVehicleSelectors();
+              renderActiveTab();
+              showToast('バックアップデータを復元しました');
+            } else {
+              showToast('無効なJSONファイル形式です');
+            }
+          } catch (err) {
+            showToast('ファイルの読み込みに失敗しました');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('btnResetEmpty').addEventListener('click', () => {
+        openConfirm('記録の初期化', 'すべての支出・給油記録を削除して空の状態にしますか？（車両設定は残ります）', () => {
+          state.data.records = [];
+          saveData();
+          renderActiveTab();
+          showToast('すべての記録を消去しました');
+        });
+      });
+
+      document.getElementById('btnRestoreSample').addEventListener('click', () => {
+        openConfirm('サンプルデータの復元', '現在のデータをサンプルデータで上書きしますか？', () => {
+          state.data = getDefaultData();
+          saveData();
+          populateVehicleSelectors();
+          renderActiveTab();
+          showToast('サンプルデータを復元しました');
+        });
+      });
+    }
+
+    // =========================================================
+    // Init
+    // =========================================================
+    window.addEventListener('DOMContentLoaded', async () => {
+      await loadData();
+      populateVehicleSelectors();
+      populateCategorySelectors();
+      bindEvents();
+      switchTab('dashboard');
+    });
+  </script>
+</body>
+</html>
